@@ -19,34 +19,35 @@
 #include "esp_avrc_api.h"
 
 char* TAG = "Bluetooth";
+static esp_bd_addr_t target_addr = {0xAA, 0xBB, 0xCC, 0x11, 0x22, 0x33};
 
-// Callback for a2d
-static void a2d_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param)
+// Callback for a2d events
+static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param)
 {
     switch (event) {
 
-        case ESP_A2D_CONNECTION_STATE_EVT:
-            ESP_LOGI(TAG, "Connection state changed");
-            break;
+    case ESP_A2D_CONNECTION_STATE_EVT:
 
-        case ESP_A2D_AUDIO_STATE_EVT:
-            ESP_LOGI(TAG, "Audio state changed");
-            break;
+        if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED) {
+            ESP_LOGW(TAG, "Reconnecting...");
+            vTaskDelay(pdMS_TO_TICKS(2000));
+            esp_a2d_source_connect(target_addr);
+        }
+        break;
 
-        case ESP_A2D_PROF_STATE_EVT:
-            ESP_LOGI(TAG, "A2DP profile state changed");
-            break;
-
-        default:
-            ESP_LOGI(TAG, "Other A2DP event: %d", event);
-            break;
+    default:
+        break;
     }
 }
 
-// Callback for param
-static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param){
-
+static int32_t a2d_data_callback(uint8_t *data, int32_t len){
+    return 0;
 }
+
+static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param){
+    ESP_LOGI(TAG, "Gap callback called...\n");
+}
+
 void init_bluetooth(void){
   esp_err_t ret = nvs_flash_init();
   if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
@@ -78,20 +79,15 @@ void init_bluetooth(void){
       return;
   }
 
-  esp_bt_pin_type_t pin_type = ESP_BT_PIN_TYPE_VARIABLE;
-  esp_bt_pin_code_t pin_code = {0};
-
-  esp_bluedroid_enable();
-  
-  esp_bt_gap_set_pin(pin_type, 0, pin_code);
   esp_bt_gap_register_callback(&gap_callback);
-  esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
 
   esp_a2d_source_init();
-  esp_a2d_register_callback(&a2d_callback);
+  esp_a2d_register_callback(&a2d_event_callback);
+  esp_a2d_source_register_data_callback(a2d_data_callback);
 }
 
 void app_main(void)
 {
   ESP_LOGI("Test", "Running code...\n");
+  init_bluetooth();
 }
