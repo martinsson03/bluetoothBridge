@@ -17,6 +17,7 @@
 #include "esp_gap_bt_api.h"
 #include "esp_a2dp_api.h"
 #include "esp_avrc_api.h"
+#include "sound.h"
 
 char *TAG = "Bluetooth";
 static esp_bd_addr_t target_addr = {0xAA, 0xBB, 0xCC, 0x11, 0x22, 0x33};
@@ -54,6 +55,7 @@ static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *par
 
 void init_bluetooth(void)
 {
+    setup_i2s();
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
     {
@@ -61,6 +63,8 @@ void init_bluetooth(void)
         ret = nvs_flash_init();
     }
     ESP_ERROR_CHECK(ret);
+
+    //esp_bt_controller_mem_release(ESP_BT_MODE_BLE);
 
     esp_bt_controller_config_t bt_config = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
     ret = esp_bt_controller_init(&bt_config);
@@ -75,11 +79,14 @@ void init_bluetooth(void)
     ret = esp_bt_controller_enable(ESP_BT_MODE_CLASSIC_BT);
     if (ret != ESP_OK)
     {
-        ESP_LOGE(TAG, "enable bluedroid failed: %s (%d)", esp_err_to_name(ret), ret);
+        ESP_LOGE(TAG, "enable controller failed: %s (%d)", esp_err_to_name(ret), ret);
         return;
     }
 
     esp_bluedroid_config_t bluedroid_cfg = BT_BLUEDROID_INIT_CONFIG_DEFAULT();
+    bt_config.mode = ESP_BT_MODE_CLASSIC_BT;
+    bt_config.bt_max_acl_conn = 3;
+    bt_config.bt_max_sync_conn = 3;
     ret = esp_bluedroid_init_with_cfg(&bluedroid_cfg);
     if (ret != ESP_OK)
     {
