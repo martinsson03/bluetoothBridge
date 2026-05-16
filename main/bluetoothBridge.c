@@ -55,7 +55,7 @@ static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *par
 
 void init_bluetooth(void)
 {
-    setup_i2s();
+    //setup_i2s();
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
     {
@@ -64,9 +64,13 @@ void init_bluetooth(void)
     }
     ESP_ERROR_CHECK(ret);
 
-    //esp_bt_controller_mem_release(ESP_BT_MODE_BLE);
+    ESP_ERROR_CHECK(esp_bt_controller_mem_release(ESP_BT_MODE_BLE));
 
     esp_bt_controller_config_t bt_config = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
+    bt_config.mode = ESP_BT_MODE_CLASSIC_BT;
+    bt_config.bt_max_acl_conn = 3;
+    bt_config.bt_max_sync_conn = 3;
+
     ret = esp_bt_controller_init(&bt_config);
     if (ret != ESP_OK)
     {
@@ -84,9 +88,6 @@ void init_bluetooth(void)
     }
 
     esp_bluedroid_config_t bluedroid_cfg = BT_BLUEDROID_INIT_CONFIG_DEFAULT();
-    bt_config.mode = ESP_BT_MODE_CLASSIC_BT;
-    bt_config.bt_max_acl_conn = 3;
-    bt_config.bt_max_sync_conn = 3;
     ret = esp_bluedroid_init_with_cfg(&bluedroid_cfg);
     if (ret != ESP_OK)
     {
