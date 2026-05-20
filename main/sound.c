@@ -50,7 +50,7 @@ void captureSamples(void* arg){
 
         if (ret == ESP_OK && bytes_read > 0) {
             int samples = bytes_read / sizeof(uint32_t);
-            for (int i = 0; i < bytes_read; i++){
+            for (int i = 0; i < samples; i++){
                 smallBuffer[i] = (int16_t) (largeBuffer[i] >> 8);
             }
             int bytesToSend = bytes_read / sizeof(int16_t);
