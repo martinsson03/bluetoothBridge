@@ -23,7 +23,7 @@ i2s_chan_handle_t rx_handle = NULL;
 
 
 void startSampleCapture(void){
-    samplesBufferHandler = xRingbufferCreate(4098, RINGBUF_TYPE_NOSPLIT);
+    samplesBufferHandler = xRingbufferCreate(20000, RINGBUF_TYPE_NOSPLIT);
     if (samplesBufferHandler == NULL) {
         ESP_LOGE(TAG, "Failed to create ring buffer\n");
     }

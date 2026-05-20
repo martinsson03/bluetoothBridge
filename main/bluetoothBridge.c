@@ -37,7 +37,7 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
             if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED)
             {
                 ESP_LOGI(TAG, "Connected to speaker");
-                startSampleCapture();
+                esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_START);
             }
             else if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
             {
@@ -46,11 +46,12 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
                 
             }
             break;
-
+            
         case ESP_A2D_AUDIO_STATE_EVT:
             if (param->audio_stat.state == ESP_A2D_AUDIO_STATE_STARTED)
             {
                 ESP_LOGI(TAG, "Audio streaming started. Starting sample capturing.");
+                startSampleCapture();
             }
             break;
 
@@ -61,26 +62,32 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
 
 static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 {
-    ESP_LOGI(TAG, "Data callback called...\n");
-    size_t item_size;
-    int16_t *samples = (int16_t *) xRingbufferReceive(samplesBufferHandler, &item_size, 0);
+    ESP_LOGI(TAG, "A2DP data cb called");
+    size_t item_size = 0;
+    void *rb_item = xRingbufferReceive(samplesBufferHandler, &item_size, 0);
 
-    if (samples == NULL){
+    if (rb_item == NULL)
+    {
         memset(data, 0, len);
         return len;
     }
 
-    int copy_bytes = (item_size < len) ? item_size : len;
+    size_t copy_bytes = (item_size < (size_t)len) ? item_size : (size_t)len;
 
-    memcpy(data, samples, copy_bytes);
+    memcpy(data, rb_item, copy_bytes);
 
-    vRingbufferReturnItem(samplesBufferHandler, samples);
+    vRingbufferReturnItem(samplesBufferHandler, rb_item);
 
-    if (copy_bytes < len){
+    if (copy_bytes < (size_t)len)
+    {
         memset(data + copy_bytes, 0, len - copy_bytes);
     }
 
     return len;
+}
+
+static void avrc_ct_cb(esp_avrc_ct_cb_event_t event, esp_avrc_ct_cb_param_t *param){
+    ESP_LOGI("AVRCP", "event = %d", event);
 }
 
 static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param){
@@ -167,6 +174,9 @@ void init_bluetooth(void){
 
     esp_bt_io_cap_t iocap = ESP_BT_IO_CAP_NONE;
     esp_bt_gap_set_security_param(ESP_BT_SP_IOCAP_MODE, &iocap, sizeof(uint8_t));
+    
+    esp_avrc_ct_init();
+    esp_avrc_ct_register_callback(avrc_ct_cb);
 
     esp_bt_gap_register_callback(&gap_callback);
 
