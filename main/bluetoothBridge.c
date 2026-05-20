@@ -6,6 +6,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/timers.h"
+#include "freertos/ringbuf.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include "esp_system.h"
@@ -18,6 +19,7 @@
 #include "esp_a2dp_api.h"
 #include "esp_avrc_api.h"
 #include "sound.h"
+
 
 char *TAG = "Bluetooth";
 static esp_bd_addr_t target_addr = {0xF8, 0x5C, 0x7E, 0x0E, 0xA7, 0xA8};
@@ -35,17 +37,20 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
             if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED)
             {
                 ESP_LOGI(TAG, "Connected to speaker");
+                startSampleCapture();
             }
             else if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
             {
-                ESP_LOGW(TAG, "Disconnected");
+                ESP_LOGW(TAG, "Disconnected. Stopping sample capturing.");
+                stopSampleCapture();
+                
             }
             break;
 
         case ESP_A2D_AUDIO_STATE_EVT:
             if (param->audio_stat.state == ESP_A2D_AUDIO_STATE_STARTED)
             {
-                ESP_LOGI(TAG, "Audio streaming started");
+                ESP_LOGI(TAG, "Audio streaming started. Starting sample capturing.");
             }
             break;
 
@@ -53,9 +58,28 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
             break;
     }
 }
+
 static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 {
-    memset(data, 0, len);
+    ESP_LOGI(TAG, "Data callback called...\n");
+    size_t item_size;
+    int16_t *samples = (int16_t *) xRingbufferReceive(samplesBufferHandler, &item_size, 0);
+
+    if (samples == NULL){
+        memset(data, 0, len);
+        return len;
+    }
+
+    int copy_bytes = (item_size < len) ? item_size : len;
+
+    memcpy(data, samples, copy_bytes);
+
+    vRingbufferReturnItem(samplesBufferHandler, samples);
+
+    if (copy_bytes < len){
+        memset(data + copy_bytes, 0, len - copy_bytes);
+    }
+
     return len;
 }
 
@@ -93,7 +117,6 @@ static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *par
 
 
 void init_bluetooth(void){
-    // setup_i2s();
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
     {
@@ -155,9 +178,9 @@ void init_bluetooth(void){
 void app_main(void)
 {
     ESP_LOGI("Test", "Running code...\n");
+    setup_i2s();
     init_bluetooth();
 
     vTaskDelay(pdMS_TO_TICKS(3000));
-    ESP_LOGI(TAG, "Connecting to speaker!\n");
     esp_a2d_source_connect(target_addr);
 }

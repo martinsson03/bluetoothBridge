@@ -1,9 +1,10 @@
 #include "driver/i2s_std.h"
 #include "driver/gpio.h"
-#include "driver/ledc.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/ringbuf.h"
 #include "esp_log.h"
+#include "sound.h"
 
 #define MCLK_PIN 0
 #define PIN_I2S_BCK   26
@@ -14,61 +15,79 @@
 static int32_t read_buffer[128];
 size_t bytes_read;
 
-static const char *TAG_B = "I2S";
+static const char *TAG = "I2S";
 
-void setup_mclk(void);
+TaskHandle_t captureSamplesTaskHandler = NULL;
+RingbufHandle_t samplesBufferHandler = NULL;
+i2s_chan_handle_t rx_handle = NULL;
 
-void setup_i2s()
-{    
-    //setup_mclk();
-    i2s_chan_handle_t rx_handle;
 
+void startSampleCapture(void){
+    samplesBufferHandler = xRingbufferCreate(4098, RINGBUF_TYPE_NOSPLIT);
+    if (samplesBufferHandler == NULL) {
+        ESP_LOGE(TAG, "Failed to create ring buffer\n");
+    }
+
+    xTaskCreatePinnedToCore(captureSamples, "captureSamples", 4096, NULL, 3, &captureSamplesTaskHandler, 1);
+
+}
+
+void stopSampleCapture(void){
+    vTaskDelete(captureSamplesTaskHandler);
+    vRingbufferDelete(samplesBufferHandler);
+}
+
+void captureSamples(void* arg){
+    while (1){
+
+    
+        int32_t largeBuffer[256];
+        int16_t smallBuffer[256];
+
+        size_t bytes_read;
+
+        esp_err_t ret = i2s_channel_read(rx_handle, largeBuffer, sizeof(largeBuffer), &bytes_read, pdMS_TO_TICKS(1000));
+
+        if (ret == ESP_OK && bytes_read > 0) {
+            int samples = bytes_read / sizeof(uint32_t);
+            for (int i = 0; i < bytes_read; i++){
+                smallBuffer[i] = (int16_t) (largeBuffer[i] >> 8);
+            }
+            int bytesToSend = bytes_read / sizeof(int16_t);
+            UBaseType_t res = xRingbufferSend(samplesBufferHandler, smallBuffer, bytesToSend, pdMS_TO_TICKS(1000));
+            if (res != pdTRUE) {
+                printf("Failed to send item\n");
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+}
+
+void setup_i2s(){    
     i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_AUTO, I2S_ROLE_MASTER);
     i2s_new_channel(&chan_cfg, NULL, &rx_handle);
 
-i2s_std_config_t std_cfg = {
-    .clk_cfg = {
-        .sample_rate_hz = 48000,
-        .clk_src = I2S_CLK_SRC_DEFAULT,
-        .mclk_multiple = I2S_MCLK_MULTIPLE_256,
-    },
+    i2s_std_config_t std_cfg = {
+        .clk_cfg = {
+            .sample_rate_hz = 48000,
+            .clk_src = I2S_CLK_SRC_DEFAULT,
+            .mclk_multiple = I2S_MCLK_MULTIPLE_256,
+        },
 
-    .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(
-        I2S_DATA_BIT_WIDTH_32BIT,
-        I2S_SLOT_MODE_MONO
-    ),
+        .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(
+            I2S_DATA_BIT_WIDTH_32BIT,
+            I2S_SLOT_MODE_MONO
+        ),
 
-    .gpio_cfg = {
-        .mclk = MCLK_PIN,
-        .bclk = PIN_I2S_BCK,
-        .ws = PIN_I2S_WS,
-        .dout = I2S_GPIO_UNUSED,
-        .din = PIN_I2S_DATA,
-    },
-};
+        .gpio_cfg = {
+            .mclk = MCLK_PIN,
+            .bclk = PIN_I2S_BCK,
+            .ws = PIN_I2S_WS,
+            .dout = I2S_GPIO_UNUSED,
+            .din = PIN_I2S_DATA,
+        },
+    };
 
     i2s_channel_init_std_mode(rx_handle, &std_cfg);
     i2s_channel_enable(rx_handle);
-
-    while (1) {
-        esp_err_t ret = i2s_channel_read(
-            rx_handle,
-            read_buffer,
-            sizeof(read_buffer),
-            &bytes_read,
-            pdMS_TO_TICKS(1000)
-        );
-
-        if (ret == ESP_OK && bytes_read > 0) {
-            int32_t s0 = read_buffer[0] >> 8;
-            int32_t s1 = read_buffer[1] >> 8;
-
-            if (s0 & 0x00800000) s0 |= 0xFF000000;
-            if (s1 & 0x00800000) s1 |= 0xFF000000;
-
-            ESP_LOGI(TAG_B, "sample[0]=%ld sample[1]=%ld", s0, s1);
-        }
-
-        vTaskDelay(pdMS_TO_TICKS(50));
-    }
 }
