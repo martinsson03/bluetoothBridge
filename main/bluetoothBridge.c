@@ -20,21 +20,32 @@
 #include "sound.h"
 
 char *TAG = "Bluetooth";
-static esp_bd_addr_t target_addr = {0xAA, 0xBB, 0xCC, 0x11, 0x22, 0x33};
+static esp_bd_addr_t target_addr = {0xF8, 0x5C, 0x7E, 0x0E, 0xA7, 0xA8};
 
 // Callback for a2d events
-static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param)
-{
-    switch (event)
-    {
+static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param){
+    switch (event){
+        case ESP_A2D_PROF_STATE_EVT:
+            if (param->a2d_prof_stat.init_state == ESP_A2D_INIT_SUCCESS){
+                ESP_LOGI(TAG, "A2DP initialized");
+            }
+            break;
 
         case ESP_A2D_CONNECTION_STATE_EVT:
-
-            if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
+            if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED)
             {
-                ESP_LOGW(TAG, "Reconnecting...");
-                vTaskDelay(pdMS_TO_TICKS(2000));
-                esp_a2d_source_connect(target_addr);
+                ESP_LOGI(TAG, "Connected to speaker");
+            }
+            else if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
+            {
+                ESP_LOGW(TAG, "Disconnected");
+            }
+            break;
+
+        case ESP_A2D_AUDIO_STATE_EVT:
+            if (param->audio_stat.state == ESP_A2D_AUDIO_STATE_STARTED)
+            {
+                ESP_LOGI(TAG, "Audio streaming started");
             }
             break;
 
@@ -42,20 +53,47 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
             break;
     }
 }
-
 static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 {
-    return 0;
+    memset(data, 0, len);
+    return len;
 }
 
-static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param)
-{
-    ESP_LOGI(TAG, "Gap callback called...\n");
+static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param){
+    switch (event)
+    {   
+        case ESP_BT_GAP_AUTH_CMPL_EVT:
+    
+            if (param->auth_cmpl.stat == ESP_BT_STATUS_SUCCESS)
+            {
+                ESP_LOGI(TAG, "Authenticated");
+            }
+            else
+            {
+                ESP_LOGE(TAG, "Authentication failed");
+            }
+        
+            break;
+        
+        case ESP_BT_GAP_CFM_REQ_EVT:
+        
+            ESP_LOGI(TAG, "SSP confirmation");
+        
+            esp_bt_gap_ssp_confirm_reply(
+                param->cfm_req.bda,
+                true
+            );
+        
+            break;
+        
+        default:
+            break;
+    }
 }
 
-void init_bluetooth(void)
-{
-    //setup_i2s();
+
+void init_bluetooth(void){
+    // setup_i2s();
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
     {
@@ -102,6 +140,11 @@ void init_bluetooth(void)
         return;
     }
 
+    esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
+
+    esp_bt_io_cap_t iocap = ESP_BT_IO_CAP_NONE;
+    esp_bt_gap_set_security_param(ESP_BT_SP_IOCAP_MODE, &iocap, sizeof(uint8_t));
+
     esp_bt_gap_register_callback(&gap_callback);
 
     esp_a2d_source_init();
@@ -113,4 +156,8 @@ void app_main(void)
 {
     ESP_LOGI("Test", "Running code...\n");
     init_bluetooth();
+
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    ESP_LOGI(TAG, "Connecting to speaker!\n");
+    esp_a2d_source_connect(target_addr);
 }
