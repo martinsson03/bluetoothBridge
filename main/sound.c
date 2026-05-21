@@ -33,8 +33,14 @@ void startSampleCapture(void){
 }
 
 void stopSampleCapture(void){
-    vTaskDelete(captureSamplesTaskHandler);
-    vRingbufferDelete(samplesBufferHandler);
+    if (captureSamplesTaskHandler != NULL) {
+        vTaskDelete(captureSamplesTaskHandler);
+        captureSamplesTaskHandler = NULL;
+    }
+    if (samplesBufferHandler != NULL) {
+        vRingbufferDelete(samplesBufferHandler);
+        samplesBufferHandler = NULL;
+    }
 }
 
 void captureSamples(void* arg){
@@ -51,7 +57,7 @@ void captureSamples(void* arg){
         if (ret == ESP_OK && bytes_read > 0) {
             int samples = bytes_read / sizeof(uint32_t);
             for (int i = 0; i < samples; i++){
-                smallBuffer[i] = (int16_t) (largeBuffer[i] >> 8);
+                smallBuffer[i] = (int16_t) (largeBuffer[i] >> 16);
             }
             int bytesToSend = bytes_read / sizeof(int16_t);
             UBaseType_t res = xRingbufferSend(samplesBufferHandler, smallBuffer, bytesToSend, pdMS_TO_TICKS(1000));
@@ -59,7 +65,7 @@ void captureSamples(void* arg){
                 printf("Failed to send item\n");
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(1));
+        //vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
 
@@ -69,14 +75,14 @@ void setup_i2s(){
 
     i2s_std_config_t std_cfg = {
         .clk_cfg = {
-            .sample_rate_hz = 48000,
+            .sample_rate_hz = 44100,
             .clk_src = I2S_CLK_SRC_DEFAULT,
             .mclk_multiple = I2S_MCLK_MULTIPLE_256,
         },
 
         .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(
             I2S_DATA_BIT_WIDTH_32BIT,
-            I2S_SLOT_MODE_MONO
+            I2S_SLOT_MODE_STEREO
         ),
 
         .gpio_cfg = {

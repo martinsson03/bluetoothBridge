@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <inttypes.h>
+#include <math.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/timers.h"
@@ -24,6 +25,19 @@
 char *TAG = "Bluetooth";
 static esp_bd_addr_t target_addr = {0xF8, 0x5C, 0x7E, 0x0E, 0xA7, 0xA8};
 
+static bool s_connected = false;
+static bool s_connecting = false;
+
+static void connection_task(void *pvParameters) {
+    while (1) {
+        if (!s_connected && !s_connecting) {
+            ESP_LOGI(TAG, "Connection task: Attempting to connect...");
+            esp_a2d_source_connect(target_addr);
+        }
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
+
 // Callback for a2d events
 static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *param){
     switch (event){
@@ -37,13 +51,20 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
             if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTED)
             {
                 ESP_LOGI(TAG, "Connected to speaker");
+                s_connected = true;
+                s_connecting = false;
                 esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_START);
             }
             else if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_DISCONNECTED)
             {
                 ESP_LOGW(TAG, "Disconnected. Stopping sample capturing.");
+                s_connected = false;
+                s_connecting = false;
                 stopSampleCapture();
-                
+            }
+            else if (param->conn_stat.state == ESP_A2D_CONNECTION_STATE_CONNECTING)
+            {
+                s_connecting = true;
             }
             break;
             
@@ -62,16 +83,16 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
 
 static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 {
-    ESP_LOGI(TAG, "A2DP data cb called");
     size_t item_size = 0;
     void *rb_item = xRingbufferReceive(samplesBufferHandler, &item_size, 0);
-
     if (rb_item == NULL)
     {
         memset(data, 0, len);
         return len;
     }
-
+    //uint16_t tmp = *(int16_t*)rb_item;
+    //ESP_LOGI(TAG, "Item: %i", tmp);
+    
     size_t copy_bytes = (item_size < (size_t)len) ? item_size : (size_t)len;
 
     memcpy(data, rb_item, copy_bytes);
@@ -87,7 +108,17 @@ static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 }
 
 static void avrc_ct_cb(esp_avrc_ct_cb_event_t event, esp_avrc_ct_cb_param_t *param){
-    ESP_LOGI("AVRCP", "event = %d", event);
+    switch (event) {
+        case ESP_AVRC_CT_CONNECTION_STATE_EVT:
+            if (param->conn_stat.connected) {
+                ESP_LOGI("AVRCP", "AVRCP connected, setting volume to maximum");
+                esp_avrc_ct_send_set_absolute_volume_cmd(0, 0x3f);
+            }
+            break;
+        default:
+            ESP_LOGI("AVRCP", "event = %d", event);
+            break;
+    }
 }
 
 static void gap_callback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param){
@@ -191,6 +222,5 @@ void app_main(void)
     setup_i2s();
     init_bluetooth();
 
-    vTaskDelay(pdMS_TO_TICKS(3000));
-    esp_a2d_source_connect(target_addr);
+    xTaskCreate(connection_task, "connection_task", 2048, NULL, 5, NULL);
 }
