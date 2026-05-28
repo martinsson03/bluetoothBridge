@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "PCM_custom") (type "KiCad") (uri "${KIPRJMOD}/PCM_custom.pretty") (options "") (descr ""))
+)
