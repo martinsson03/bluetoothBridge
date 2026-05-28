@@ -76,7 +76,7 @@
 		)
 		(symbol "PCM1808_1_1"
 			(pin input line
-				(at -10.16 11.43 180)
+				(at -12.7 11.43 0)
 				(length 2.54)
 				(name "Vref"
 					(effects
@@ -94,7 +94,7 @@
 				)
 			)
 			(pin power_in line
-				(at 10.16 11.43 0)
+				(at 12.7 11.43 180)
 				(length 2.54)
 				(name "AGND"
 					(effects
@@ -112,7 +112,7 @@
 				)
 			)
 			(pin power_in line
-				(at -10.16 8.89 180)
+				(at -12.7 8.89 0)
 				(length 2.54)
 				(name "V_CC"
 					(effects
@@ -130,7 +130,7 @@
 				)
 			)
 			(pin power_in line
-				(at -10.16 6.35 180)
+				(at -12.7 6.35 0)
 				(length 2.54)
 				(name "V_DD"
 					(effects
@@ -148,7 +148,7 @@
 				)
 			)
 			(pin input line
-				(at -10.16 3.81 180)
+				(at -12.7 3.81 0)
 				(length 2.54)
 				(name "DGND"
 					(effects
@@ -166,7 +166,7 @@
 				)
 			)
 			(pin input line
-				(at -10.16 -1.27 180)
+				(at -12.7 -1.27 0)
 				(length 2.54)
 				(name "SCIK"
 					(effects
@@ -184,7 +184,7 @@
 				)
 			)
 			(pin input line
-				(at -10.16 -3.81 180)
+				(at -12.7 -3.81 0)
 				(length 2.54)
 				(name "LRCK"
 					(effects
@@ -202,7 +202,7 @@
 				)
 			)
 			(pin input line
-				(at -10.16 -6.35 180)
+				(at -12.7 -6.35 0)
 				(length 2.54)
 				(name "BCK"
 					(effects
@@ -220,7 +220,7 @@
 				)
 			)
 			(pin output line
-				(at -10.16 -8.89 180)
+				(at -12.7 -8.89 0)
 				(length 2.54)
 				(name "DOUT"
 					(effects
@@ -238,7 +238,7 @@
 				)
 			)
 			(pin input line
-				(at 10.16 -6.35 0)
+				(at 12.7 -6.35 180)
 				(length 2.54)
 				(name "MD0"
 					(effects
@@ -256,7 +256,7 @@
 				)
 			)
 			(pin input line
-				(at 10.16 -3.81 0)
+				(at 12.7 -3.81 180)
 				(length 2.54)
 				(name "MD1"
 					(effects
@@ -274,7 +274,7 @@
 				)
 			)
 			(pin input line
-				(at 10.16 -1.27 0)
+				(at 12.7 -1.27 180)
 				(length 2.54)
 				(name "FMT"
 					(effects
@@ -292,7 +292,7 @@
 				)
 			)
 			(pin input line
-				(at 10.16 6.35 0)
+				(at 12.7 6.35 180)
 				(length 2.54)
 				(name "Vin_L"
 					(effects
@@ -310,7 +310,7 @@
 				)
 			)
 			(pin input line
-				(at 10.16 8.89 0)
+				(at 12.7 8.89 180)
 				(length 2.54)
 				(name "Vin_R"
 					(effects
