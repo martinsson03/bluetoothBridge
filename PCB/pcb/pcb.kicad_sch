@@ -1395,6 +1395,105 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "STX-3000:STX-3000"
 			(pin_names
 				(offset 0.254)
@@ -2391,6 +2490,30 @@
 			)
 		)
 	)
+	(global_label "FMY"
+		(shape input)
+		(at 64.77 67.31 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1b1e6315-e2f0-4633-9f14-5abb47dc6783")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 64.77 73.2696 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AUDIO_L"
 		(shape input)
 		(at 209.55 138.43 180)
@@ -2404,6 +2527,30 @@
 		(uuid "1c426ded-f312-41e3-bd04-796ddfdabf43")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 199.5989 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "MD0"
+		(shape input)
+		(at 172.72 69.85 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2bc0b979-be28-4b7b-816d-762cb3554c77")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.72 76.1119 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2487,6 +2634,30 @@
 			)
 		)
 	)
+	(global_label "FMY"
+		(shape input)
+		(at 167.64 69.85 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6104be32-6512-4f0e-ac78-9324be1001f1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 75.8096 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AUDIO_L"
 		(shape input)
 		(at 148.59 49.53 180)
@@ -2535,6 +2706,30 @@
 			)
 		)
 	)
+	(global_label "MD0"
+		(shape input)
+		(at 57.15 67.31 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "837b93f9-94dc-4088-a117-1934300ae755")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 57.15 73.5719 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "MCLK"
 		(shape input)
 		(at 175.26 49.53 270)
@@ -2559,19 +2754,19 @@
 			)
 		)
 	)
-	(global_label "AUDIO_L"
+	(global_label "MD1"
 		(shape input)
-		(at 106.68 113.03 90)
+		(at 54.61 67.31 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "a24b04dc-46a7-4885-85e7-a2f4edca63ac")
+		(uuid "bad7b191-95c5-443e-800b-6588526c5189")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.68 103.0789 90)
+			(at 54.61 73.5719 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2579,7 +2774,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -2596,6 +2791,30 @@
 		(uuid "bbc737e2-9ab1-4291-ad57-17f59b80b829")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 170.18 48.6558 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "MD1"
+		(shape input)
+		(at 170.18 69.85 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bc8a1731-0b9a-4486-9ce0-1e0da9c71a2e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 76.1119 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2652,30 +2871,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "AUDUI_R"
-		(shape input)
-		(at 124.46 114.3 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f8f685ec-e20c-4eac-badc-ddbc4b908d16")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 104.107 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -2793,7 +2988,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "16f05a11-e382-428a-9126-a45d7510bdad")
-		(property "Reference" "GND"
+		(property "Reference" "GND1"
 			(at 57.15 113.7919 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2854,86 +3049,7 @@
 		(instances
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "GND")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 106.68 113.03 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "188c1bb6-92c1-4bfc-a9a7-f43e1081e1ad")
-		(property "Reference" "AUDIO_L"
-			(at 109.22 115.0619 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 109.22 117.6019 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_4.0x4.0mm"
-			(at 101.6 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 106.68 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a1274e76-5dc0-4491-b963-c81995ba7b2f")
-		)
-		(instances
-			(project "pcb"
-				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "AUDIO_L")
+					(reference "GND1")
 					(unit 1)
 				)
 			)
@@ -3202,84 +3318,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 167.64 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "22d87581-a4e6-466d-b57d-c1d1523356f0")
-		(property "Reference" "#PWR021"
-			(at 167.64 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 167.64 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 167.64 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 167.64 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a053e0b2-fbc1-4a3e-bbea-12529dea377c")
-		)
-		(instances
-			(project "pcb"
-				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "STX-3000:STX-3000")
 		(at 234.95 143.51 180)
 		(unit 1)
@@ -3389,7 +3427,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3164ccf9-2f87-45f8-a0fa-1a1a2359a3e6")
-		(property "Reference" "+5V"
+		(property "Reference" "+5V1"
 			(at 74.93 113.7919 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3450,7 +3488,7 @@
 		(instances
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "+5V")
+					(reference "+5V1")
 					(unit 1)
 				)
 			)
@@ -3611,6 +3649,82 @@
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
 					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 27.94 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3734e8c9-cf7f-4e9b-8bc2-a21b57e83154")
+		(property "Reference" "H2"
+			(at 30.48 162.5599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 30.48 165.0999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_5mm"
+			(at 27.94 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 27.94 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pcb"
+				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
+					(reference "H2")
 					(unit 1)
 				)
 			)
@@ -3917,84 +4031,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3b69adb0-1772-4b73-abd6-b9f9ebde96d8")
-		(property "Reference" "#PWR020"
-			(at 170.18 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 170.18 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 170.18 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 170.18 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b376e7c5-f19f-4958-a58f-cb632f70d7c7")
-		)
-		(instances
-			(project "pcb"
-				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 72.39 67.31 0)
 		(unit 1)
 		(body_style 1)
@@ -4151,6 +4187,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 27.94 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4e90608e-6147-4c9f-94b3-3e4c21ac4745")
+		(property "Reference" "H4"
+			(at 30.48 149.8599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 30.48 152.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_5mm"
+			(at 27.94 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 27.94 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pcb"
+				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 88.9 113.03 0)
 		(unit 1)
@@ -4229,40 +4341,41 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 172.72 69.85 0)
+		(lib_id "Mechanical:MountingHole")
+		(at 27.94 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "562f962e-a68d-4dda-a485-d741e61cc766")
-		(property "Reference" "#PWR019"
-			(at 172.72 76.2 0)
-			(hide yes)
+		(uuid "5684258b-8da6-4f9d-b19f-2e7e4625fbba")
+		(property "Reference" "H3"
+			(at 30.48 156.2099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 172.72 74.93 0)
+		(property "Value" "MountingHole"
+			(at 30.48 158.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 172.72 69.85 0)
+		(property "Footprint" "MountingHole:MountingHole_5mm"
+			(at 27.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4273,7 +4386,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 69.85 0)
+			(at 27.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4283,8 +4396,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 172.72 69.85 0)
+		(property "Description" "Mounting Hole without connection"
+			(at 27.94 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4293,14 +4406,11 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "1"
-			(uuid "c3534ae4-3b6b-469f-bb5d-11b91d0ff24a")
 		)
 		(instances
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "#PWR019")
+					(reference "H3")
 					(unit 1)
 				)
 			)
@@ -4535,6 +4645,82 @@
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
 					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 27.94 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7539860f-4614-4e72-bfbc-c22f212b936b")
+		(property "Reference" "H1"
+			(at 30.48 168.9099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 30.48 171.4499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_5mm"
+			(at 27.94 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 27.94 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "pcb"
+				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
+					(reference "H1")
 					(unit 1)
 				)
 			)
@@ -5742,85 +5928,6 @@
 			(project "pcb"
 				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
 					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 124.46 114.3 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f09a48ed-7d95-4f15-a0eb-0f0f31275ce2")
-		(property "Reference" "AUDIO_R"
-			(at 127 116.3319 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 127 118.8719 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_4.0x4.0mm"
-			(at 119.38 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 124.46 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "64ee66cd-2104-4700-a959-b910be77712a")
-		)
-		(instances
-			(project "pcb"
-				(path "/d08ec8f0-00fb-4e09-854d-161e22668332"
-					(reference "AUDIO_R")
 					(unit 1)
 				)
 			)
