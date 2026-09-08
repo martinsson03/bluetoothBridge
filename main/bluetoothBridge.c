@@ -90,8 +90,6 @@ static int32_t a2d_data_callback(uint8_t *data, int32_t len)
         memset(data, 0, len);
         return len;
     }
-    //uint16_t tmp = *(int16_t*)rb_item;
-    //ESP_LOGI(TAG, "Item: %i", tmp);
     
     size_t copy_bytes = (item_size < (size_t)len) ? item_size : (size_t)len;
 
