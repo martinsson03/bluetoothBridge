@@ -8,6 +8,7 @@
 #include "freertos/task.h"
 #include "freertos/timers.h"
 #include "freertos/ringbuf.h"
+#include "driver/gpio.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include "esp_system.h"
@@ -21,8 +22,13 @@
 #include "esp_avrc_api.h"
 #include "sound.h"
 
+#define PIN_MD1 32
+#define PIN_MD0 33
+#define PIN_FMY 27
+
 
 char *TAG = "Bluetooth";
+
 static esp_bd_addr_t target_addr = {0xF8, 0x5C, 0x7E, 0x0E, 0xA7, 0xA8};
 
 static bool s_connected = false;
@@ -214,10 +220,16 @@ void init_bluetooth(void){
     esp_a2d_source_register_data_callback(a2d_data_callback);
 }
 
+// Method for giving the pcm1808 correct configuration via pins. 
+void setup_config_pins(void){
+
+}
+
 void app_main(void)
 {
     ESP_LOGI("Test", "Running code...\n");
     setup_i2s();
+    setup_config_pins();
     init_bluetooth();
 
     xTaskCreate(connection_task, "connection_task", 2048, NULL, 5, NULL);

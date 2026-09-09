@@ -65,7 +65,6 @@ void captureSamples(void* arg){
                 printf("Failed to send item\n");
             }
         }
-        //vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
 
