@@ -6,11 +6,14 @@
 #include "esp_log.h"
 #include "sound.h"
 
-#define MCLK_PIN 0
 #define PIN_I2S_BCK   26
 #define PIN_I2S_WS    25
 #define PIN_I2S_DATA  22
 #define PIN_I2S_MCLK  0
+
+#define PIN_ADC_FMT   27
+#define PIN_ADC_MD1   32
+#define PIN_ADC_MD0   33
 
 static int32_t read_buffer[128];
 size_t bytes_read;
@@ -68,7 +71,23 @@ void captureSamples(void* arg){
     }
 }
 
+static void setup_adc_mode_pins(void){
+    gpio_config_t io_conf = {
+        .pin_bit_mask = (1ULL << PIN_ADC_FMT) | (1ULL << PIN_ADC_MD0) | (1ULL << PIN_ADC_MD1),
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&io_conf);
+    gpio_set_level(PIN_ADC_FMT, 0);
+    gpio_set_level(PIN_ADC_MD1, 0);
+    gpio_set_level(PIN_ADC_MD0, 0);
+}
+
 void setup_i2s(){    
+    setup_adc_mode_pins();
+
     i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_AUTO, I2S_ROLE_MASTER);
     i2s_new_channel(&chan_cfg, NULL, &rx_handle);
 
@@ -85,7 +104,7 @@ void setup_i2s(){
         ),
 
         .gpio_cfg = {
-            .mclk = MCLK_PIN,
+            .mclk = PIN_I2S_MCLK,
             .bclk = PIN_I2S_BCK,
             .ws = PIN_I2S_WS,
             .dout = I2S_GPIO_UNUSED,

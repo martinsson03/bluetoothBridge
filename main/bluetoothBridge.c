@@ -89,6 +89,12 @@ static void a2d_event_callback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t *par
 
 static int32_t a2d_data_callback(uint8_t *data, int32_t len)
 {
+    if (samplesBufferHandler == NULL)
+    {
+        memset(data, 0, len);
+        return len;
+    }
+
     size_t item_size = 0;
     void *rb_item = xRingbufferReceive(samplesBufferHandler, &item_size, 0);
     if (rb_item == NULL)
