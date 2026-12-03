@@ -4,6 +4,10 @@
 
 The repo contains the **ESP-IDF firmware** (`main/`) and a **KiCad carrier PCB** (`PCB/`) that holds the ESP32 dev board, the PCM1808 module and a 3.5 mm input jack.
 
+<p align="center">
+  <img src="pictures/assembled.jpg" alt="Assembled bluetoothBridge: ESP32 dev board and PCM1808 module mounted on the green carrier PCB next to the 3.5 mm jack" width="720">
+</p>
+
 ---
 
 ## How it works
@@ -52,6 +56,11 @@ The PCM1808 must run in **slave mode** with the **I2S** data format, which means
 
 `PCB/pcb/` is a KiCad project for a carrier board. It has headers for the ESP32 dev board and the PCM1808 module, the audio jack, decoupling capacitors, test points on the I2S lines and four mounting holes. Open `pcb.kicad_pro` in KiCad to view or edit it.
 
+<p align="center">
+  <img src="pictures/disassembled.jpg" alt="Carrier PCB with the ESP32 dev board and PCM1808 module removed, showing the header sockets, power test pads and audio jack" width="720">
+</p>
+<p align="center"><em>The carrier board with the modules removed. Both plug into socket headers.</em></p>
+
 ---
 
 ## Building and flashing
@@ -81,6 +90,7 @@ bluetoothBridge/
 │   ├── sound.c / sound.h   # I2S setup, capture task, ring buffer
 │   └── CMakeLists.txt
 ├── PCB/pcb/                # KiCad schematic and PCB
+├── pictures/               # Photos of the assembled board
 ├── CMakeLists.txt
 └── sdkconfig
 ```
